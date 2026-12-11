@@ -10,6 +10,14 @@
 > platform. Its analyses and visualizations are information and hypotheses,
 > not final scientific conclusions, medical advice, or treatment recommendations.
 
+## Where to start
+
+Trace how the local-first research prototype retrieves literature, handles evidence, and performs analytical work. Start with the architecture for the system design, or the web application guide to try an interface.
+
+- [ARCHITECTURE.md](ARCHITECTURE.md)
+- [RUN_WEB_APPS.md](RUN_WEB_APPS.md)
+- [RESEARCH.md](RESEARCH.md)
+
 ## What this project does
 
 The Autonomous Scientific Research Agent helps turn a research question into a
