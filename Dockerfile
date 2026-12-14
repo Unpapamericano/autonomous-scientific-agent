@@ -5,13 +5,14 @@ FROM nvidia/cuda:12.1.1-runtime-ubuntu22.04 AS base
 WORKDIR /app
 
 # Install system dependencies
-RUN apt-get update && apt-get install -y \
+RUN export DEBIAN_FRONTEND=noninteractive TZ=Etc/UTC && \
+    apt-get update && apt-get install -y \
     software-properties-common \
     git \
     curl \
     wget \
     build-essential \
-    && add-apt-repository ppa:deadsnakes/ppa \
+    && add-apt-repository -y ppa:deadsnakes/ppa \
     && apt-get update \
     && apt-get install -y python3.11 python3.11-venv python3.11-distutils \
     && curl -sS https://bootstrap.pypa.io/get-pip.py | python3.11 \
