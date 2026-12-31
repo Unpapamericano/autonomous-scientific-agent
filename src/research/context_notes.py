@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
+import json
+import re
+from collections import deque
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-import json
-import re
 
 
 @dataclass(frozen=True)
@@ -49,13 +50,18 @@ class ContextNoteStore:
         terms = re.findall(r"\w+", query.casefold())
         if not terms or not self.path.exists():
             return []
-        matches: list[ContextNote] = []
+        matches: deque[ContextNote] = deque(maxlen=limit)
         with self.path.open(encoding="utf-8") as handle:
-            for line in handle:
+            for line_number, line in enumerate(handle, start=1):
                 if not line.strip():
                     continue
-                note = ContextNote(**json.loads(line))
+                try:
+                    note = ContextNote(**json.loads(line))
+                    if not all(isinstance(value, str) for value in vars(note).values()):
+                        raise ValueError("Invalid field type")
+                except (ValueError, TypeError):
+                    raise ValueError(f"Invalid context note on line {line_number}") from None
                 haystack = f"{note.text} {note.category}".casefold()
                 if all(term in haystack for term in terms):
                     matches.append(note)
-        return matches[-limit:][::-1]
+        return list(reversed(matches))
